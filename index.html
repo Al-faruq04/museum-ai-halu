@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum AI Halu</title>
+<meta name="description" content="Pameran interaktif 12 pola kesalahan AI dan parser. Tebak: lolos atau halu?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Museum AI Halu">
+<meta property="og:description" content="12 barang bukti kesalahan AI dan parser. Tebak: lolos atau halu?">
+<meta property="og:locale" content="id_ID">
+<meta property="og:image" content="https://museum-ai-halu.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Museum AI Halu: kartu bukti 12,50 dibaca 1250">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4F1EA'/%3E%3Crect x='3' y='8' width='26' height='16' fill='none' stroke='%23C03227' stroke-width='3'/%3E%3Cpath d='M10 12v8M22 12v8M10 16h12' stroke='%23C03227' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kop">
+  <a class="kop-nama" href="#beranda">Museum AI Halu</a>
+  <nav aria-label="Utama">
+    <a href="#beranda" data-nav="beranda" data-i18n="beranda">Beranda</a>
+    <a href="#inspeksi" data-nav="inspeksi" data-i18n="inspeksi">Inspeksi</a>
+    <a href="#arsip" data-nav="arsip" data-i18n="arsip">Arsip</a>
+    <a href="#lab" data-nav="lab" data-i18n="lab">Lab</a>
+  </nav>
+  <button type="button" id="suara" class="suara" aria-pressed="false" aria-label="Suara: mati">♪ off</button>
+  <div class="bahasa" role="group" aria-label="Bahasa / Language">
+    <button type="button" data-lang="id" aria-pressed="true" lang="id">ID</button>
+    <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+  </div>
+</header>
+
+<main>
+  <noscript><p class="wadah">Museum ini butuh JavaScript.</p></noscript>
+
+  <section id="beranda" class="wadah hero" aria-labelledby="judul-utama">
+    <div>
+      <h1 id="judul-utama" tabindex="-1">MUSEUM<br>AI HALU</h1>
+      <p class="subjudul" data-i18n="subjudul">Kesalahan AI yang paling berbahaya terdengar paling yakin. Bongkar polanya di sini, sebelum muncul di pekerjaanmu.</p>
+      <p class="cara" data-i18n="cara">Cara main: lihat yang masuk dan yang keluar, lalu pilih LOLOS (aman dipakai) atau HALU (salah atau mengarang).</p>
+      <ul class="fakta">
+        <li><b>12</b> <span data-i18n="kasus">Kasus</span></li>
+        <li><b>0</b> API</li>
+        <li><b>100%</b> <span data-i18n="lokal">Lokal</span></li>
+      </ul>
+      <div class="aksi">
+        <button type="button" class="tombol utama" id="mulai" data-i18n="mulai">Mulai Inspeksi</button>
+        <a class="tombol" href="#arsip" data-i18n="lihatArsip">Lihat Semua Arsip</a>
+      </div>
+    </div>
+    <figure class="pancing">
+      <figcaption class="kode">EX-01</figcaption>
+      <p class="ket" data-i18n="diketik">Yang diketik</p>
+      <p class="angka">12,50</p>
+      <p class="ket" data-i18n="dibaca">Yang dibaca mesin</p>
+      <p class="angka">1250</p>
+      <p class="kosong" data-i18n="vonisKosong">Vonis: ?</p>
+    </figure>
+  </section>
+
+  <section id="inspeksi" class="wadah" aria-label="Mode inspeksi" hidden></section>
+
+  <section id="arsip" class="wadah" aria-labelledby="judul-arsip" hidden>
+    <h2 id="judul-arsip" tabindex="-1" data-i18n="indeks">Indeks Arsip</h2>
+    <p data-i18n="indeksKet">Buka kartu untuk melihat sumber, output, penyebab, dan perbaikannya.</p>
+    <div class="saring" id="saring" role="group" aria-label="Filter kategori"></div>
+    <p class="ket" id="jumlah" aria-live="polite"></p>
+    <div class="daftar" id="daftar"></div>
+    <p class="aksi"><a class="tombol" href="https://github.com/Al-faruq04/museum-ai-halu/issues/new?template=submit-case.md" target="_blank" rel="noopener" data-i18n="usul">Usulkan Kasus</a></p>
+  </section>
+
+  <section id="lab" class="wadah" aria-labelledby="judul-lab" hidden></section>
+</main>
+
+<footer>
+  <p data-i18n="footer">Semua contoh adalah reproduksi pola uji dan simulasi edukatif, bukan kutipan dari produk atau data siapa pun.</p>
+  <p><a href="https://github.com/Al-faruq04/museum-ai-halu/issues/new?template=submit-case.md" target="_blank" rel="noopener" data-i18n="usul">Usulkan Kasus</a></p>
+</footer>
+
+<p class="sr-only" id="umum" aria-live="assertive"></p>
+
+<script src="cases.js"></script>
+<script src="parser.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
