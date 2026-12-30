@@ -55,6 +55,14 @@ test("parser Lab: contoh en-US", () => {
   assert.equal(parseLokal("1.250.000", "en-US"), null);
 });
 
+test("parser Lab: akhiran ,- hanya untuk id-ID", () => {
+  assert.equal(parseLokal("Rp 18.000,-", "id-ID"), 18000);
+  assert.equal(parseLokal("18.000,-", "en-US"), null);
+  assert.equal(parseLokal(",-", "id-ID"), null);
+  assert.equal(parseLokal("12,5,-", "id-ID"), 12.5);
+  assert.deepEqual(bandingkan("Rp 18.000,-").meleset, [{ lokal: "id-ID", kali: 1000 }]);
+});
+
 test("parser naif dan selisihnya", () => {
   assert.equal(parseNaif("12,50"), 1250);
   assert.equal(parseNaif("18.000"), 18);

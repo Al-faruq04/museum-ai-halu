@@ -21,7 +21,9 @@
   /* Ketat: teks yang tidak sah untuk lokal itu menghasilkan null, bukan tebakan. */
   function parseLokal(teks, lokal) {
     const p = POLA[lokal];
-    const t = bersih(teks);
+    let t = bersih(teks);
+    /* Akhiran ",-" (Rp 18.000,-) lazim di kuitansi Indonesia: tanpa sen. */
+    if (lokal === "id-ID") t = t.replace(/(\d),-$/, "$1");
     if (!p || !p.sah.test(t)) return null;
     const n = Number(t.replace(p.ribuan, "").replace(p.desimal, "."));
     return Number.isFinite(n) ? n : null;
