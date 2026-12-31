@@ -8,9 +8,9 @@
     return parseFloat(bersih(teks).replace(/,/g, ""));
   }
 
-  /* Spasi di tepi dan awalan "Rp" dibuang sebelum dibaca. */
+  /* Spasi di tepi dan awalan "Rp" atau "Rp." dibuang sebelum dibaca. */
   function bersih(teks) {
-    return String(teks == null ? "" : teks).trim().replace(/^Rp\s*/i, "");
+    return String(teks == null ? "" : teks).trim().replace(/^Rp\.?\s*/i, "");
   }
 
   const POLA = {
